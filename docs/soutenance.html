@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Soutenance — GreenTech DPE · M2 SISE 2026</title>
+<style>
+  @page { size: landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    background: #fff;
+  }
+  .slide {
+    width: 297mm;
+    height: 210mm;
+    padding: 18mm 22mm;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .accent { color: #0b6e4f; }
+  h1 {
+    font-size: 36pt;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 8mm;
+    color: #0b3d2e;
+  }
+  h2 {
+    font-size: 26pt;
+    font-weight: 700;
+    color: #0b3d2e;
+    margin-bottom: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 3px solid #0b6e4f;
+  }
+  h3 {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #0b6e4f;
+    margin: 5mm 0 2mm;
+  }
+  p, li {
+    font-size: 13pt;
+    line-height: 1.45;
+  }
+  ul { padding-left: 7mm; }
+  li { margin-bottom: 2mm; }
+  .subtitle {
+    font-size: 16pt;
+    color: #444;
+    margin-bottom: 12mm;
+  }
+  .meta {
+    font-size: 12pt;
+    color: #555;
+    margin-top: 10mm;
+  }
+  .meta strong { color: #0b3d2e; }
+  .tag {
+    display: inline-block;
+    background: #e6f4ef;
+    color: #0b6e4f;
+    font-size: 10pt;
+    font-weight: 600;
+    padding: 1.5mm 4mm;
+    border-radius: 3mm;
+    margin-bottom: 6mm;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8mm;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6mm;
+  }
+  .card {
+    background: #f5faf8;
+    border: 1px solid #cfe8dc;
+    border-radius: 3mm;
+    padding: 5mm 6mm;
+  }
+  .card strong { display: block; color: #0b3d2e; margin-bottom: 2mm; font-size: 12pt; }
+  .card p, .card li { font-size: 11pt; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 3mm;
+    font-size: 11.5pt;
+  }
+  th, td {
+    border: 1px solid #cfe8dc;
+    padding: 2.5mm 3.5mm;
+    text-align: left;
+  }
+  th {
+    background: #0b6e4f;
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f5faf8; }
+  .kpi {
+    text-align: center;
+    padding: 5mm 3mm;
+  }
+  .kpi .n {
+    font-size: 28pt;
+    font-weight: 800;
+    color: #0b6e4f;
+    line-height: 1.1;
+  }
+  .kpi .l {
+    font-size: 10pt;
+    color: #555;
+    margin-top: 2mm;
+  }
+  .footer {
+    position: absolute;
+    bottom: 8mm;
+    left: 22mm;
+    right: 22mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9pt;
+    color: #888;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 2mm;
+  }
+  .title-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5faf8 0%, #fff 55%, #e6f4ef 100%);
+  }
+  .title-slide h1 { font-size: 40pt; margin-bottom: 4mm; }
+  .role {
+    margin-bottom: 3.5mm;
+    padding-left: 4mm;
+    border-left: 3px solid #0b6e4f;
+  }
+  .role .who { font-weight: 700; color: #0b3d2e; font-size: 12pt; }
+  .role .what { font-size: 11pt; color: #444; }
+  .small { font-size: 10.5pt; color: #555; }
+  .note { font-size: 10.5pt; color: #555; margin-top: 4mm; font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- 1. Titre -->
+<section class="slide title-slide">
+  <div class="tag">M2 SISE 2026 · Python Machine Learning</div>
+  <h1>GreenTech DPE<br><span class="accent">Prédire l’étiquette et la consommation énergétique</span></h1>
+  <p class="subtitle">Soutenance de projet · Application web Enedis / ADEME</p>
+  <p class="meta">
+    <strong>Équipe :</strong> Aya · Meroua · Ryan · Thomas<br>
+    Application : greentech-dpe.onrender.com &nbsp;·&nbsp;
+    Dépôt : github.com/thomas-fonferrier/m2_enedis
+  </p>
+  <div class="footer"><span>GreenTech Solutions</span><span>1 / 12</span></div>
+</section>
+
+<!-- 2. Sommaire -->
+<section class="slide">
+  <h2>Plan de la soutenance</h2>
+  <ol style="padding-left: 8mm; font-size: 15pt; line-height: 1.85;">
+    <li><strong>Périmètre étudié</strong> — objectif, données, livrables</li>
+    <li><strong>Fetch des données</strong> — API ADEME, BAN, Open-Meteo</li>
+    <li><strong>ETL</strong> — nettoyage, imputation, enrichissement, stockage</li>
+    <li><strong>Modèle de classification</strong> — méthodes, variables, métriques</li>
+    <li><strong>Modèle de régression</strong> — méthodes, variables, métriques</li>
+    <li><strong>Application &amp; déploiement</strong> — ce qui a été livré</li>
+    <li><strong>Organisation du projet</strong> — Git et rôles</li>
+  </ol>
+  <div class="footer"><span>GreenTech Solutions</span><span>2 / 12</span></div>
+</section>
+
+<!-- 3. Périmètre -->
+<section class="slide">
+  <h2>1. Périmètre étudié</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Problématique</h3>
+      <ul>
+        <li>Loi Climat et Résilience : interdiction progressive de location des logements G (2025), F (2028), E (2034).</li>
+        <li>Enedis souhaite mieux comprendre le lien entre <strong>étiquette DPE</strong> et <strong>consommation énergétique</strong>.</li>
+      </ul>
+      <h3>Objectifs ML</h3>
+      <ul>
+        <li><strong>Classification :</strong> prédire l’étiquette DPE (A→G).</li>
+        <li><strong>Régression :</strong> estimer la conso. finale 5 usages (kWh/m²/an).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Données</h3>
+      <ul>
+        <li>API ADEME : DPE existants + neufs (géocodés BAN).</li>
+        <li>Open-Meteo : DJU et températures hiver/été par département.</li>
+        <li>Classification : <strong>19 506</strong> logements.</li>
+        <li>Régression / KPI : <strong>683</strong> logements.</li>
+      </ul>
+      <h3>Livrables</h3>
+      <ul>
+        <li>Application Streamlit (4 pages) + Docker + Render.</li>
+        <li>Rapport ML, docs technique et fonctionnelle.</li>
+        <li>Vidéo de démonstration (YouTube).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>GreenTech Solutions</span><span>3 / 12</span></div>
+</section>
+
+<!-- 4. Fetch -->
+<section class="slide">
+  <h2>2. Fetch des données</h2>
+  <div class="grid-3" style="margin-bottom: 7mm;">
+    <div class="card">
+      <strong>ADEME — DPE existants</strong>
+      <p>API Data Fair <em>dpe03existant</em> · logements déjà construits, diagnostic national.</p>
+    </div>
+    <div class="card">
+      <strong>ADEME — DPE neufs</strong>
+      <p>API Data Fair <em>dpe02neuf</em> · constructions neuves, même schéma d’accès paginé.</p>
+    </div>
+    <div class="card">
+      <strong>Open-Meteo</strong>
+      <p>API Historical Weather (ERA5, 2019–2023) · climat par chef-lieu de département.</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3>Collecte DPE (<code>data/extraction.py</code>)</h3>
+      <ul>
+        <li>Appels HTTP paginés (1 000 lignes / page) jusqu’au volume demandé.</li>
+        <li>Échelle nationale : existants + neufs concaténés.</li>
+        <li>Géocodage déjà présent via la <strong>Base Adresse Nationale</strong> (lat, lon, département, commune).</li>
+        <li>Deux volumes selon l’usage : ~700 logements (régression / KPI) et ~19 500 (classification).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Collecte météo (<code>data/meteo.py</code>)</h3>
+      <ul>
+        <li>101 départements (métropole, Corse, DOM).</li>
+        <li>Variables calculées : <strong>DJU</strong>, température moyenne d’hiver, température moyenne d’été.</li>
+        <li>Reprise automatique si le CSV est partiel (rate-limit).</li>
+        <li>Sortie : <code>data/raw/meteo_departements.csv</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>GreenTech Solutions</span><span>4 / 12</span></div>
+</section>
+
+<!-- 5. ETL -->
+<section class="slide">
+  <h2>3. ETL — Extract, Transform, Load</h2>
+  <div class="grid-3" style="margin-bottom: 6mm;">
+    <div class="card">
+      <strong>Extract</strong>
+      <p>Fetch ADEME (existant + neuf) + lecture / fetch Open-Meteo si besoin.</p>
+    </div>
+    <div class="card">
+      <strong>Transform</strong>
+      <p>Nettoyage <code>clean_dpe</code>, puis jointure climatique sur le code département BAN.</p>
+    </div>
+    <div class="card">
+      <strong>Load</strong>
+      <p>CSV enrichi <code>dpe_n*_e*_n*.csv</code> dans <code>data/raw/</code>, prêt pour notebooks et app.</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3>Pipeline de nettoyage</h3>
+      <ol style="padding-left: 7mm;">
+        <li>Suppression des doublons (<code>numero_dpe</code>).</li>
+        <li>Conservation des colonnes communes existant ∩ neuf.</li>
+        <li>Drop colonnes trop vides (&gt; 70 %) et lignes trop lacunaires (&gt; 30 %).</li>
+        <li>Imputation <strong>par type de logement</strong> : KNN (numériques) + mode (catégorielles).</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Enrichissement &amp; sortie</h3>
+      <ul>
+        <li>Jointure <code>code_departement_ban</code> → <code>dju</code>, <code>t_moy_hiver</code>, <code>t_moy_ete</code>.</li>
+        <li>La zone climatique DPE (H1a…H3) est déjà dans l’ADEME ; Open-Meteo apporte des grandeurs continues.</li>
+        <li>Logements sans géocodage BAN : météo laissée en NaN.</li>
+        <li>Scripts : <code>python data/extraction.py</code> / <code>python data/meteo.py</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>GreenTech Solutions</span><span>5 / 12</span></div>
+</section>
+
+<!-- 6. Classification - méthodes & variables -->
+<section class="slide">
+  <h2>4. Modèle final — Classification DPE</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Méthodes comparées</h3>
+      <ul>
+        <li>Régression logistique, Extra Trees, Random Forest</li>
+        <li>Gradient Boosting, LightGBM, CatBoost</li>
+        <li><strong>Modèle retenu :</strong> combinaison
+          Gradient Boosting (existants) + Random Forest (neufs)</li>
+      </ul>
+      <h3>Protocole</h3>
+      <ul>
+        <li>Split par groupe (bâtiment / adresse) pour éviter la fuite entre appartements voisins.</li>
+        <li>15 615 logements en apprentissage, 3 891 en test.</li>
+        <li>Validation croisée à 4 plis par groupes.</li>
+        <li>31 variables préparées (hors conso., émissions, coûts).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Variables explicatives clés</h3>
+      <table>
+        <tr><th>Rang</th><th>Variable</th><th>Effet (Δ F1)</th></tr>
+        <tr><td>1</td><td>U<sub>bat</sub> (pertes enveloppe)</td><td>−0,14</td></tr>
+        <tr><td>2</td><td>Type / source de DPE</td><td>−0,09</td></tr>
+        <tr><td>3</td><td>Énergie n°1 du logement</td><td>−0,08</td></tr>
+        <tr><td>4</td><td>Isolation des murs</td><td>−0,04</td></tr>
+        <tr><td>5</td><td>Énergie de chauffage</td><td>−0,03</td></tr>
+      </table>
+      <p class="note">Importance mesurée par permutation (baisse du F1 macro).</p>
+    </div>
+  </div>
+  <div class="footer"><span>GreenTech Solutions</span><span>6 / 12</span></div>
+</section>
+
+<!-- 7. Classification - métriques -->
+<section class="slide">
+  <h2>4. Classification — métriques &amp; interprétation</h2>
+  <div class="grid-3" style="margin-bottom: 8mm;">
+    <div class="card kpi"><div class="n">65,8 %</div><div class="l">Accuracy (test)</div></div>
+    <div class="card kpi"><div class="n">95,8 %</div><div class="l">À une classe près</div></div>
+    <div class="card kpi"><div class="n">0,55</div><div class="l">F1 macro (critère de choix)</div></div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3>Lecture des résultats</h3>
+      <ul>
+        <li>Bonne étiquette <strong>2 fois sur 3</strong> ; erreur d’au plus une classe dans <strong>96 %</strong> des cas.</li>
+        <li>Kappa quadratique = <strong>0,89</strong> : les erreurs portent presque toujours sur une classe voisine.</li>
+        <li>Plus précis sur le neuf (76 %) que sur l’existant (56 %).</li>
+        <li>Classe A très bien reconnue (F1 0,88) ; classe F plus difficile (0,37).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <strong>Interprétation métier</strong>
+      <p>L’U<sub>bat</sub> domine : sans la qualité de l’enveloppe, la prédiction chute nettement. Le modèle suit la logique du calcul DPE (isolation + énergies), sans recalculer le diagnostic à partir des consommations (variables exclues pour éviter le leakage).</p>
+    </div>
+  </div>
+  <div class="footer"><span>GreenTech Solutions</span><span>7 / 12</span></div>
+</section>
+
+<!-- 8. Régression - méthodes & variables -->
+<section class="slide">
+  <h2>5. Modèle final — Régression consommation</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Méthodes comparées</h3>
+      <ul>
+        <li>MCO, Ridge, Lasso, Elastic Net</li>
+        <li>Deux jeux de variables : toutes features vs « propriétaire »</li>
+        <li><strong>Modèle retenu :</strong> Elastic Net
+          (α ≈ 0,023, L1 ratio = 0,2) sur 10 variables propriétaire</li>
+      </ul>
+      <h3>Pourquoi ce choix ?</h3>
+      <ul>
+        <li>Les modèles « toutes features » (R² ≈ 0,99) lisent l’énergie primaire / GES → leakage.</li>
+        <li>Le modèle propriétaire reste utilisable par un particulier.</li>
+        <li>Enrichissement Open-Meteo (DJU, températures) dans le pipeline ; en production : zone climatique.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Variables explicatives (10)</h3>
+      <table>
+        <tr><th>Type</th><th>Variables</th></tr>
+        <tr><td>Ordinales</td><td>étiquette DPE, étiquette GES, isolation murs</td></tr>
+        <tr><td>Numériques</td><td>logement traversant, nb niveaux immeuble</td></tr>
+        <tr><td>Catégorielles</td><td>install. / énergie chauffage &amp; ECS, zone climatique</td></tr>
+      </table>
+      <h3>Effets principaux</h3>
+      <ul>
+        <li>+1 classe DPE ≈ <strong>+27 kWh/m²/an</strong></li>
+        <li>+1 classe GES ≈ <strong>+31 kWh/m²/an</strong></li>
+        <li>+1 niveau d’isolation murs ≈ <strong>−8 kWh/m²/an</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>GreenTech Solutions</span><span>8 / 12</span></div>
+</section>
+
+<!-- 9. Régression - métriques -->
+<section class="slide">
+  <h2>5. Régression — métriques &amp; interprétation</h2>
+  <div class="grid-3" style="margin-bottom: 8mm;">
+    <div class="card kpi"><div class="n">22</div><div class="l">MAE test (kWh/m²/an)</div></div>
+    <div class="card kpi"><div class="n">28</div><div class="l">RMSE test (kWh/m²/an)</div></div>
+    <div class="card kpi"><div class="n">0,87</div><div class="l">R² test</div></div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3>Lecture des résultats</h3>
+      <ul>
+        <li>Erreur moyenne de <strong>22 kWh/m²/an</strong> (vs ≈ 60 en prédisant la moyenne).</li>
+        <li>57 % des prédictions à moins de 20 % de la valeur réelle.</li>
+        <li>Les extrémités (A et F) sont sous-estimées (~20–25 kWh/m²/an).</li>
+        <li>Étiquette DPE seule : 75 % de la variance ; + GES : 83 %.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <strong>Interprétation métier</strong>
+      <p>L’étiquette explique une grande part de la consommation, mais doit être lue avec l’énergie de chauffage : à partir de D, un logement électrique consomme 35 à 42 % de moins qu’un logement au gaz de même classe (effet du coefficient d’énergie primaire).</p>
+      <p style="margin-top:3mm;" class="small">Réentraînement possible depuis la page Modèles (CSV / extraction).</p>
+    </div>
+  </div>
+  <div class="footer"><span>GreenTech Solutions</span><span>9 / 12</span></div>
+</section>
+
+<!-- 10. Application -->
+<section class="slide">
+  <h2>6. Application livrée</h2>
+  <div class="grid-2">
+    <div>
+      <h3>4 pages Streamlit</h3>
+      <ul>
+        <li><strong>Contexte</strong> — enjeux, KPI, échelle DPE, sources</li>
+        <li><strong>Exploration</strong> — filtres, carte interactive, 4+ graphiques, exports PNG/CSV</li>
+        <li><strong>Prédiction</strong> — étiquette DPE + consommation (+ lot CSV)</li>
+        <li><strong>Modèles</strong> — métriques, variables influentes, réentraînement</li>
+      </ul>
+      <h3>Infrastructure</h3>
+      <ul>
+        <li>Image <strong>Docker</strong> prête à l’emploi</li>
+        <li>Déployée sur <strong>Render</strong> : greentech-dpe.onrender.com</li>
+        <li>Vidéo de démonstration publiée sur YouTube</li>
+      </ul>
+    </div>
+    <div class="card">
+      <strong>Ce qui a été livré vs ce qui reste</strong>
+      <p style="margin-top:2mm;"><strong>Fait :</strong> OpenData météo, exports, prédiction, Docker, déploiement, réentraînement conso.</p>
+      <p style="margin-top:3mm;"><strong>Non couvert / partiel :</strong></p>
+      <ul>
+        <li>Rafraîchissement des DPE dans l’UI par date de réception</li>
+        <li>API HTTP dédiée (les modèles sont des modules Python)</li>
+        <li>Réentraînement classification uniquement via notebook</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>GreenTech Solutions</span><span>10 / 12</span></div>
+</section>
+
+<!-- 11. Organisation Git / projet -->
+<section class="slide">
+  <h2>7. Organisation &amp; dépôt Git</h2>
+  <p class="small" style="margin-bottom: 4mm;">Dépôt public : <strong>github.com/thomas-fonferrier/m2_enedis</strong> · suivi des tickets sur Azure DevOps</p>
+  <div class="grid-2">
+    <div>
+      <div class="role">
+        <div class="who">Étudiant 1 — Chef de projet &amp; déploiement</div>
+        <div class="what">Coordination Azure DevOps · doc fonctionnelle · vidéo 5 min · déploiement Render</div>
+      </div>
+      <div class="role">
+        <div class="who">Étudiant 2 — Data Scientist (classification)</div>
+        <div class="what">Extraction API ADEME / BAN · modèle classification DPE · section rapport ML</div>
+      </div>
+      <div class="role">
+        <div class="who">Étudiant 3 — Data Scientist (régression)</div>
+        <div class="what">Enrichissement Open-Meteo · modèle conso Elastic Net · module de réentraînement</div>
+      </div>
+      <div class="role">
+        <div class="who">Étudiant 4 — Développeur application</div>
+        <div class="what">Interface Streamlit (4 pages) · carte &amp; graphiques · exports · Docker</div>
+      </div>
+    </div>
+    <div>
+      <h3>Structure du dépôt</h3>
+      <pre style="font-size:10.5pt; line-height:1.5; background:#f5faf8; padding:4mm; border-radius:2mm; border:1px solid #cfe8dc;">m2_enedis/
+├── app/          # Streamlit (vues, assets)
+├── data/         # extraction + météo + CSV
+├── models/       # joblib + APIs Python
+├── notebooks/    # exploration / entraînement
+├── docs/         # rapport + documentations
+├── Dockerfile
+└── README.md</pre>
+      <p class="note" style="margin-top:4mm;">Travail en branches / pull requests sur GitHub ; livrables versionnés et application conteneurisée pour une reprise simple.</p>
+    </div>
+  </div>
+  <div class="footer"><span>GreenTech Solutions</span><span>11 / 12</span></div>
+</section>
+
+<!-- 12. Conclusion -->
+<section class="slide">
+  <h2>Conclusion</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Apports</h3>
+      <ul>
+        <li>Deux modèles opérationnels intégrés dans une application déployée.</li>
+        <li>Classification : étiquette exacte 66 %, à ±1 classe dans 96 % des cas.</li>
+        <li>Régression : MAE ≈ 22 kWh/m²/an à partir de 10 infos « propriétaire ».</li>
+        <li>L’étiquette seule ne suffit pas : l’énergie de chauffage change fortement la lecture.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Perspectives</h3>
+      <ul>
+        <li>Échantillon plus large et tiré au hasard via l’API ADEME.</li>
+        <li>Rafraîchissement des données dans l’application.</li>
+        <li>Exposition HTTP des modèles ; réentraînement classification en UI.</li>
+        <li>Comparer conso. DPE théorique et conso. mesurée Enedis.</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top: 12mm; font-size: 18pt; color: #0b3d2e; font-weight: 700;">Merci — questions ?</p>
+  <p class="meta">greentech-dpe.onrender.com &nbsp;·&nbsp; github.com/thomas-fonferrier/m2_enedis</p>
+  <div class="footer"><span>GreenTech Solutions</span><span>12 / 12</span></div>
+</section>
+
+</body>
+</html>
