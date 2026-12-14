@@ -148,6 +148,7 @@
   .role .who { font-weight: 700; color: #0b3d2e; font-size: 12pt; }
   .role .what { font-size: 11pt; color: #444; }
   .small { font-size: 10.5pt; color: #555; }
+  .card.inline li strong { display: inline; margin: 0; font-size: inherit; }
   .note { font-size: 10.5pt; color: #555; margin-top: 4mm; font-style: italic; }
 </style>
 </head>
@@ -163,7 +164,7 @@
     Application : greentech-dpe.onrender.com &nbsp;·&nbsp;
     Dépôt : github.com/thomas-fonferrier/m2_enedis
   </p>
-  <div class="footer"><span>GreenTech Solutions</span><span>1 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>1 / 13</span></div>
 </section>
 
 <!-- 2. Sommaire -->
@@ -175,10 +176,11 @@
     <li><strong>ETL</strong> — nettoyage, imputation, enrichissement, stockage</li>
     <li><strong>Modèle de classification</strong> — méthodes, variables, métriques</li>
     <li><strong>Modèle de régression</strong> — méthodes, variables, métriques</li>
+    <li><strong>Application web</strong> — stack technique, architecture</li>
     <li><strong>Application &amp; déploiement</strong> — ce qui a été livré</li>
     <li><strong>Organisation du projet</strong> — Git et rôles</li>
   </ol>
-  <div class="footer"><span>GreenTech Solutions</span><span>2 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>2 / 13</span></div>
 </section>
 
 <!-- 3. Périmètre -->
@@ -213,7 +215,7 @@
       </ul>
     </div>
   </div>
-  <div class="footer"><span>GreenTech Solutions</span><span>3 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>3 / 13</span></div>
 </section>
 
 <!-- 4. Fetch -->
@@ -253,7 +255,7 @@
       </ul>
     </div>
   </div>
-  <div class="footer"><span>GreenTech Solutions</span><span>4 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>4 / 13</span></div>
 </section>
 
 <!-- 5. ETL -->
@@ -293,7 +295,7 @@
       </ul>
     </div>
   </div>
-  <div class="footer"><span>GreenTech Solutions</span><span>5 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>5 / 13</span></div>
 </section>
 
 <!-- 6. Classification - méthodes & variables -->
@@ -329,7 +331,7 @@
       <p class="note">Importance mesurée par permutation (baisse du F1 macro).</p>
     </div>
   </div>
-  <div class="footer"><span>GreenTech Solutions</span><span>6 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>6 / 13</span></div>
 </section>
 
 <!-- 7. Classification - métriques -->
@@ -355,7 +357,7 @@
       <p>L’U<sub>bat</sub> domine : sans la qualité de l’enveloppe, la prédiction chute nettement. Le modèle suit la logique du calcul DPE (isolation + énergies), sans recalculer le diagnostic à partir des consommations (variables exclues pour éviter le leakage).</p>
     </div>
   </div>
-  <div class="footer"><span>GreenTech Solutions</span><span>7 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>7 / 13</span></div>
 </section>
 
 <!-- 8. Régression - méthodes & variables -->
@@ -393,7 +395,7 @@
       </ul>
     </div>
   </div>
-  <div class="footer"><span>GreenTech Solutions</span><span>8 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>8 / 13</span></div>
 </section>
 
 <!-- 9. Régression - métriques -->
@@ -420,12 +422,46 @@
       <p style="margin-top:3mm;" class="small">Réentraînement possible depuis la page Modèles (CSV / extraction).</p>
     </div>
   </div>
-  <div class="footer"><span>GreenTech Solutions</span><span>9 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>9 / 13</span></div>
 </section>
 
-<!-- 10. Application -->
+<!-- 10. Application web - stack -->
 <section class="slide">
-  <h2>6. Application livrée</h2>
+  <h2>6. Application web — stack &amp; architecture</h2>
+  <div class="grid-2" style="grid-template-columns: 1.15fr 1fr;">
+    <div>
+      <table>
+        <tr><th>Couche</th><th>Technologie</th><th>Rôle</th></tr>
+        <tr><td>Interface</td><td><strong>Streamlit 1.66</strong></td><td>4 pages (<code>st.navigation</code>), thème clair / sombre</td></tr>
+        <tr><td>Visualisation</td><td><strong>Plotly 7</strong></td><td>Carte MapLibre (sans clé API) + 5 types de graphiques</td></tr>
+        <tr><td>Exports</td><td><strong>Kaleido + Chromium</strong></td><td>PNG rendu côté serveur ; CSV UTF-8 compatible Excel</td></tr>
+        <tr><td>Modèles</td><td><strong>scikit-learn 1.6.1 + joblib</strong></td><td>Pipelines chargés tels quels (version figée)</td></tr>
+        <tr><td>Conteneur</td><td><strong>Docker</strong> (python:3.13-slim)</td><td>Image autonome : code, modèles, données</td></tr>
+        <tr><td>Hébergement</td><td><strong>Render</strong></td><td>Build depuis le Dockerfile, port <code>$PORT</code></td></tr>
+      </table>
+      <p class="small" style="margin-top:5mm;">
+        <strong style="color:#0b3d2e;">Flux :</strong>
+        <code>data/raw/*.csv</code> + <code>models/*.joblib</code> → <code>utils.py</code> (cache) → 4 vues → navigateur
+      </p>
+    </div>
+    <div class="card inline">
+      <strong>Choix techniques clés</strong>
+      <ul style="margin-top:2mm;">
+        <li><strong>Streamlit plutôt que Dash / Shiny :</strong> même processus Python que les pipelines sklearn, sans API intermédiaire.</li>
+        <li><strong>Cache :</strong> données (<code>cache_data</code>) et modèles chargés une seule fois (<code>cache_resource</code>), invalidé après réentraînement.</li>
+        <li><strong>UI pilotée par les modèles :</strong> modalités des formulaires lues dans les encodeurs entraînés ; « Je ne sais pas » → valeur imputée.</li>
+        <li><strong>Chaînage :</strong> l’étiquette prédite pré-remplit le formulaire de consommation.</li>
+        <li><strong>Un composant réutilisable</strong> par graphique : titre, export PNG et CSV.</li>
+        <li><strong>Docker :</strong> healthcheck, cache des dépendances par couche, Chromium inclus.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>GreenTech Solutions</span><span>10 / 13</span></div>
+</section>
+
+<!-- 11. Application -->
+<section class="slide">
+  <h2>7. Application livrée</h2>
   <div class="grid-2">
     <div>
       <h3>4 pages Streamlit</h3>
@@ -453,12 +489,12 @@
       </ul>
     </div>
   </div>
-  <div class="footer"><span>GreenTech Solutions</span><span>10 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>11 / 13</span></div>
 </section>
 
-<!-- 11. Organisation Git / projet -->
+<!-- 12. Organisation Git / projet -->
 <section class="slide">
-  <h2>7. Organisation &amp; dépôt Git</h2>
+  <h2>8. Organisation &amp; dépôt Git</h2>
   <p class="small" style="margin-bottom: 4mm;">Dépôt public : <strong>github.com/thomas-fonferrier/m2_enedis</strong> · suivi des tickets sur Azure DevOps</p>
   <div class="grid-2">
     <div>
@@ -492,10 +528,10 @@
       <p class="note" style="margin-top:4mm;">Travail en branches / pull requests sur GitHub ; livrables versionnés et application conteneurisée pour une reprise simple.</p>
     </div>
   </div>
-  <div class="footer"><span>GreenTech Solutions</span><span>11 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>12 / 13</span></div>
 </section>
 
-<!-- 12. Conclusion -->
+<!-- 13. Conclusion -->
 <section class="slide">
   <h2>Conclusion</h2>
   <div class="grid-2">
@@ -520,7 +556,7 @@
   </div>
   <p style="margin-top: 12mm; font-size: 18pt; color: #0b3d2e; font-weight: 700;">Merci — questions ?</p>
   <p class="meta">greentech-dpe.onrender.com &nbsp;·&nbsp; github.com/thomas-fonferrier/m2_enedis</p>
-  <div class="footer"><span>GreenTech Solutions</span><span>12 / 12</span></div>
+  <div class="footer"><span>GreenTech Solutions</span><span>13 / 13</span></div>
 </section>
 
 </body>
