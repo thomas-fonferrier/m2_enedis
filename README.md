@@ -8,7 +8,7 @@ d'extraction et d'enrichissement climatique (Open-Meteo) et de deux modèles de 
 **Application en ligne :** https://greentech-dpe.onrender.com
 
 **Vidéo de démonstration :** https://youtu.be/MhK_UCrS2GU
-
+**Suivi du projet (Azure DevOps) :** [https://dev.azure.com/m2-enedis-](https://dev.azure.com/m2-enedis-greentech/m2_enedis/_boards/board/t/m2_enedis%20Team/Issues)
 ## Démarrage rapide (Docker — recommandé)
 
 L'application est livrée sous forme d'**image Docker prête à l'emploi** : elle contient
